@@ -1,0 +1,328 @@
+{
+	"info": {
+		"_postman_id": "72b5d1e1-8e4e-48ae-b004-28710d3a526e",
+		"name": "[DoubleVPartners] Support Gateway - NestJS",
+		"description": "Colección Postman para Gateway NestJS",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "910217",
+		"_collection_link": "https://baype-app.postman.co/workspace/barbapp~9d5262ef-71e3-4c75-b318-afb7ce232839/collection/910217-72b5d1e1-8e4e-48ae-b004-28710d3a526e?action=share&source=collection_link&creator=910217"
+	},
+	"item": [
+		{
+			"name": "Auth - Login",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"admin\",\n    \"password\": \"1234\"\n}"
+				},
+				"url": {
+					"raw": "{{gateway_url}}/gateway/auth/login",
+					"host": [
+						"{{gateway_url}}"
+					],
+					"path": [
+						"gateway",
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Users - Get All",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					}
+				],
+				"url": {
+					"raw": "{{gateway_url}}/gateway/users",
+					"host": [
+						"{{gateway_url}}"
+					],
+					"path": [
+						"gateway",
+						"users"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Users - Get By ID",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					}
+				],
+				"url": {
+					"raw": "{{gateway_url}}/gateway/users/{{user_id}}",
+					"host": [
+						"{{gateway_url}}"
+					],
+					"path": [
+						"gateway",
+						"users",
+						"{{user_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Users - Create",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \"nombres\": \"Jose\", \"apellidos\": \"Mejia\" }"
+				},
+				"url": {
+					"raw": "{{gateway_url}}/gateway/users",
+					"host": [
+						"{{gateway_url}}"
+					],
+					"path": [
+						"gateway",
+						"users"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Users - Update",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \"nombres\": \"Carlos\", \"apellidos\": \"Pérez\" }"
+				},
+				"url": {
+					"raw": "{{gateway_url}}/gateway/users/{{user_id}}",
+					"host": [
+						"{{gateway_url}}"
+					],
+					"path": [
+						"gateway",
+						"users",
+						"{{user_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Users - Delete",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					}
+				],
+				"url": {
+					"raw": "{{gateway_url}}/gateway/users/{{user_id}}",
+					"host": [
+						"{{gateway_url}}"
+					],
+					"path": [
+						"gateway",
+						"users",
+						"{{user_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Tickets - Search",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					}
+				],
+				"url": {
+					"raw": "{{gateway_url}}/gateway/tickets?status={{status}}&usuarioId={{usuario_id}}&page=0&size=10",
+					"host": [
+						"{{gateway_url}}"
+					],
+					"path": [
+						"gateway",
+						"tickets"
+					],
+					"query": [
+						{
+							"key": "status",
+							"value": "{{status}}"
+						},
+						{
+							"key": "usuarioId",
+							"value": "{{usuario_id}}"
+						},
+						{
+							"key": "page",
+							"value": "0"
+						},
+						{
+							"key": "size",
+							"value": "10"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Tickets - Create",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"descripcion\": \"Falla X\",\n  \"usuarioId\": \"{{usuario_id}}\",\n  \"status\": \"ABIERTO\"\n}"
+				},
+				"url": {
+					"raw": "{{gateway_url}}/gateway/tickets",
+					"host": [
+						"{{gateway_url}}"
+					],
+					"path": [
+						"gateway",
+						"tickets"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Tickets - Update",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \"descripcion\": \"Corregido\", \"status\": \"CERRADO\" }"
+				},
+				"url": {
+					"raw": "{{gateway_url}}/gateway/tickets/{{ticket_id}}",
+					"host": [
+						"{{gateway_url}}"
+					],
+					"path": [
+						"gateway",
+						"tickets",
+						"{{ticket_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Tickets - Delete",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					}
+				],
+				"url": {
+					"raw": "{{gateway_url}}/gateway/tickets/{{ticket_id}}",
+					"host": [
+						"{{gateway_url}}"
+					],
+					"path": [
+						"gateway",
+						"tickets",
+						"{{ticket_id}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "gateway_url",
+			"value": "http://localhost:3000"
+		},
+		{
+			"key": "token",
+			"value": ""
+		},
+		{
+			"key": "user_id",
+			"value": ""
+		},
+		{
+			"key": "usuario_id",
+			"value": ""
+		},
+		{
+			"key": "ticket_id",
+			"value": ""
+		},
+		{
+			"key": "status",
+			"value": "ABIERTO"
+		}
+	]
+}
